@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Foto Utenti — RandomUser.me</title>
+	<link rel="stylesheet" href="./index.css" />
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	<script src="./foto.js" defer></script>
+	<script src="./burgerBtn.js" defer></script>
+</head>
+
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<a href="./index.html" class="nav-brand">RandomUser</a>
+
+			<button type="button" id="burgerBtn" class="burger-btn" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+
+			<ul id="navLinks" class="nav-links">
+				<li><a href="./index.html">Home</a></li>
+				<li><a href="./foto.html" class="active">Foto Utenti</a></li>
+				<li><a href="./documentazione.html">Documentazione</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<header class="page-header">
+		<h1>Foto Utenti</h1>
+	</header>
+
+	<main class="gallery-wrapper">
+		<section class="gallery-section">
+			<div class="section-header">
+				<h2>Uomini</h2>
+				<span class="badge" id="countMen">0</span>
+			</div>
+			<div class="photo-grid" id="gridMen"></div>
+		</section>
+
+		<section class="gallery-section">
+			<div class="section-header">
+				<h2>Donne</h2>
+				<span class="badge" id="countWomen">0</span>
+			</div>
+			<div class="photo-grid" id="gridWomen"></div>
+		</section>
+	</main>
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentazione — RandomUser.me</title>
+    <link rel="stylesheet" href="./index.css" />
+    <script src="./burgerBtn.js" defer></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-brand">RandomUser</a>
+
+            <button type="button" id="burgerBtn" class="burger-btn" aria-label="Apri menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul id="navLinks" class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./foto.html">Foto Utenti</a></li>
+                <li><a href="./documentazione.html" class="active">Documentazione</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Documentazione</h1>
+        <p class="subtitle">Panoramica sul funzionamento del progetto e sull'API RandomUser.me</p>
+    </header>
+
+    <main class="table-wrapper">
+        <section class="filter-panel">
+            <h2>Cos'è RandomUser.me</h2>
+            <p class="subtitle">
+                È un servizio con API pubblica gratuita che genera dati anagrafici fittizi in diversi formati (tra cui
+                JSON, XML e CSV) per test e sviluppo web.
+            </p>
+        </section>
+
+        <section class="filter-panel">
+            <h2>Struttura della risposta JSON</h2>
+            <p class="subtitle">
+                Ogni chiamata restituisce due oggetti principali: <strong>info</strong> (metadati come seed, results,
+                page e version) e <strong>results</strong> (l'array con i profili generati).
+            </p>
+            <div class="table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parametro</th>
+                            <th>Esempio</th>
+                            <th>Descrizione</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>results</td>
+                            <td>?results=20</td>
+                            <td>Numero di utenti generati</td>
+                        </tr>
+                        <tr>
+                            <td>gender</td>
+                            <td>?gender=male</td>
+                            <td>Filtra per genere (male, female o vuoto per tutti)</td>
+                        </tr>
+                        <tr>
+                            <td>nat</td>
+                            <td>?nat=IT,FR</td>
+                            <td>Filtra per una o più nazionalità</td>
+                        </tr>
+                        <tr>
+                            <td>seed</td>
+                            <td>?seed=abc123</td>
+                            <td>Mantiene la stessa sequenza casuale tra chiamate</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

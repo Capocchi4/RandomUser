@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>RandomUser.me</title>
+	<link rel="stylesheet" href="./index.css" />
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	<script src="./index.js" defer></script>
+	<script src="./burgerBtn.js" defer></script>
+</head>
+
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<a href="./index.html" class="nav-brand">RandomUser</a>
+
+			<button type="button" id="burgerBtn" class="burger-btn" aria-label="Apri menu" aria-expanded="false"
+				aria-controls="navLinks">
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+
+			<ul id="navLinks" class="nav-links">
+				<li><a href="./index.html" class="active">Home</a></li>
+				<li><a href="./foto.html">Foto Utenti</a></li>
+				<li><a href="./documentazione.html">Documentazione</a></li>
+			</ul>
+		</div>
+	</nav>
+
+	<header class="page-header">
+		<h1>Random User</h1>
+		<p class="subtitle">Genera e filtra profili casuali tramite l'API pubblica RandomUser.me</p>
+	</header>
+
+	<section class="filter-panel" aria-label="Filtri di ricerca">
+		<div class="filter-grid">
+			<div class="filter-group">
+				<label for="resultsRange" class="filter-label">
+					Numero persone
+					<span id="resultsCount" class="badge">20</span>
+				</label>
+				<input type="range" id="resultsRange" min="1" max="67" value="20" />
+				<div class="range-ticks">
+					<span>1</span>
+					<span>67</span>
+				</div>
+			</div>
+
+			<div class="filter-group">
+				<span class="filter-label">Genere</span>
+				<div class="radio-group">
+					<label class="choice-pill"><input type="radio" name="gender" value=""> Tutti</label>
+					<label class="choice-pill"><input type="radio" name="gender" value="male"> Uomini</label>
+					<label class="choice-pill"><input type="radio" name="gender" value="female"> Donne</label>
+				</div>
+			</div>
+
+			<div class="filter-group">
+				<label for="filterNat" class="filter-label">Nazionalità</label>
+				<select id="filterNat">
+					<option value="">Tutte le nazionalità</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="filter-actions">
+			<button type="button" id="btnSearch" class="btn-primary">Cerca Utenti</button>
+			<button type="button" id="btnReset" class="btn-secondary">Reset Filtri</button>
+		</div>
+	</section>
+
+	<section id="userCarousel" class="carousel-wrapper" aria-label="Anteprima profili utenti">
+		<div class="carousel-viewport">
+			<div id="carouselTrack" class="carousel-track"></div>
+		</div>
+
+		<div class="carousel-footer">
+			<div id="carouselIndicators" class="carousel-indicators"></div>
+
+			<div class="carousel-controls">
+				<span id="carouselCounter" class="badge">0 / 0</span>
+				<button type="button" id="btnCarouselPrev" class="carousel-btn" aria-label="Precedente">❮</button>
+				<button type="button" id="btnCarouselPlayPause" class="carousel-btn"
+					aria-label="Pausa autoplay">❚❚</button>
+				<button type="button" id="btnCarouselNext" class="carousel-btn" aria-label="Successivo">❯</button>
+			</div>
+		</div>
+	</section>
+
+	<main class="table-wrapper">
+		<div class="table-card">
+			<table>
+				<thead>
+					<tr>
+						<th>Nome</th>
+						<th>Città</th>
+						<th>Paese</th>
+						<th>Nat</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</div>
+	</main>
+</body>
+
+</html>
